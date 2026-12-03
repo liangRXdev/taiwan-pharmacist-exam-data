@@ -36,3 +36,11 @@
 - `raw/`：crawler 產物，進版控
 - `oracle/manual/`：手動下載檔，gitignore，只作 M1 SHA256 比對基準
 - `.ai-review/`：規格覆審紀錄（plan-review 原文、plan-verdict 判定）
+
+## 新場次發布順序（手動，M4 自動排程刻意不做）
+
+`acquire` → **`compile`** → `review-init` → 人工審 → `compile`
+
+- review-init 讀的是上次 compile 的 `intermediate/mg1/`；**跳過中間那次 compile**，範本會帶到舊的 `mod_page`，審完仍是 `mg1_stale`。
+- MG-1 的 `revs` 含 `mod_page`（科目頁 rev）。PR #2（2026-10-28，spec v0.7）把 digest 縮到「考試名稱＋藥師科目列」；之後若仍 `mg1_stale`，先查藥師區塊是否真的變了。PDF 沒變時，經使用者同意，可只更新 `revs.mod_page`、沿用原判定。
+- 不做 M4 自動排程（2026-10-28 決策）：每年只有兩次國考，手動就夠。M3 render 尚未開始。
